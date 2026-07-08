@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <title>Admin Upload - Dunamis Revival</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Admin: አዲስ ይዘት ይጫኑ</h1>
+        <div class="card">
+            <label>የርዕስ አይነት ይምረጡ:</label>
+            <select id="contentType">
+                <option value="audio">የድምጽ ትምህርት</option>
+                <option value="video">ቪዲዮ</option>
+                <option value="text">ጽሁፍ</option>
+            </select>
+            <br><br>
+            <input type="text" id="title" placeholder="የይዘቱ ርዕስ">
+            <br><br>
+            <input type="file" id="fileUpload">
+            <br><br>
+            <button onclick="saveContent()" class="btn">ይዘቱን ይለጥፉ (Upload)</button>
+        </div>
+    </div>
+    <script>
+        function saveContent() {
+            // ይህ ኮድ በአሳሽህ LocalStorage ላይ ይዘቱን ያስቀምጣል
+            const title = document.getElementById('title').value;
+            const type = document.getElementById('contentType').value;
+            localStorage.setItem('lastContent', JSON.stringify({title, type}));
+            alert('ይዘቱ በተሳካ ሁኔታ ተመዝግቧል! ወደ ዋናው ገጽ ሲመለሱ ይታያል።');
+        }
+    </script>
+</body>
+</html>
